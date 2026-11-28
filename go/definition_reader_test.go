@@ -64,6 +64,29 @@ func TestABlockReadsWithItsDefaults(testingContext *testing.T) {
 		declarationRule.KeyToken != nil || declarationRule.DeclaresEveryName {
 		testingContext.Errorf("declaration %+v", declarationRule)
 	}
+	if declarationRule.ScopeKeyDelimiterMapping == nil || len(declarationRule.ScopeKeyDelimiterMapping) != 0 {
+		testingContext.Errorf("scope key delimiter mapping %v", declarationRule.ScopeKeyDelimiterMapping)
+	}
+}
+
+func TestAScopeKeyDelimiterMappingReadsIntoItsRule(testingContext *testing.T) {
+	dslDefinition, definitionError := DSLDefinitionFromJSON(map[string]any{
+		"id":            "mock-queues",
+		"file_includes": []any{"**/*.mock.yml"},
+		"declarations": []any{map[string]any{
+			"path":                        "$.*.*",
+			"name_source":                 "key",
+			"name_spelling":               "as_written",
+			"scope_key_delimiter_mapping": map[string]any{"/": "_"},
+			"scope_name":                  "queue",
+		}},
+	})
+	if definitionError != nil {
+		testingContext.Fatal(definitionError)
+	}
+	if delimiterMapping := dslDefinition.Declarations[0].ScopeKeyDelimiterMapping; delimiterMapping["/"] != "_" {
+		testingContext.Errorf("scope key delimiter mapping %v", delimiterMapping)
+	}
 }
 
 func TestAMisspeltVersionIsAnsweredWithTheClosestOne(testingContext *testing.T) {

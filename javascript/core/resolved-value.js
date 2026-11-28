@@ -72,12 +72,12 @@ class Value {
 
 /**
  * A name read by one of the definition's reference rules: `{ scope, scopeKey,
- * name, path, text, target }`. A target is `{ kind: 'local', value }`, or a
+ * delimiterMappedScopeKey, name, path, text, target }`. A target is `{ kind: 'local', value }`, or a
  * `kind` of `local_unknown`, `builtin`, `declaration` with its `position`,
  * `undeclared`, or `loop_variable`, a variable of a loop left for the target.
  */
 function reference(fields) {
-  return { scopeKey: null, ...fields };
+  return { scopeKey: null, delimiterMappedScopeKey: null, ...fields };
 }
 
 /** A call left for the target to evaluate: `{ function, arguments, expandFinalArgument }`. */

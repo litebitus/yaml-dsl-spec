@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "mock-resources",
+  "description": "Resources by type, each type a key holding a slash.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "mock/key": {
+      "type": "object",
+      "description": "Keys, by name.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "rotation": {
+            "type": "boolean",
+            "description": "Whether the key rotates."
+          }
+        }
+      }
+    },
+    "mock/queue": {
+      "type": "object",
+      "description": "Queues, by name.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The key that encrypts the queue, as a reference."
+          },
+          "retention_seconds": {
+            "type": "integer",
+            "description": "How long a message is kept."
+          }
+        }
+      }
+    }
+  }
+}

@@ -13,6 +13,8 @@ pub struct Declared {
     /// For a scope named by its parent key, that key, such as the type a resource
     /// is declared under.
     pub scope_key: Option<String>,
+    /// That key with its delimiters mapped by the rule's `scope_key_delimiter_mapping`.
+    pub delimiter_mapped_scope_key: Option<String>,
     /// The name as the rule spells it.
     pub name: String,
     /// The key that declares the name, as written.
@@ -93,6 +95,8 @@ pub struct Reference {
     /// For a scope named by its parent key, that key, such as the type a resource
     /// is declared under.
     pub scope_key: Option<String>,
+    /// That key with its delimiters mapped, as the reference writes it.
+    pub delimiter_mapped_scope_key: Option<String>,
     pub name: String,
     /// The text after the name, such as a field path into the declaration.
     pub path: String,

@@ -96,6 +96,8 @@ type DeclarationRule struct {
 	MetaArgumentName  *string
 	DeclaresEveryName bool
 	ScopeName         string
+
+	ScopeKeyDelimiterMapping map[string]string
 }
 
 // NameSource is where a declaration rule reads a name.
@@ -301,6 +303,8 @@ func (blockReader *fieldReader) declarationsOf(blockFields map[string]any) []Dec
 			MetaArgumentName:  blockReader.optionalText(ruleFields, "meta_argument_name"),
 			DeclaresEveryName: blockReader.optionalFlag(ruleFields, "declares_every_name"),
 			ScopeName:         blockReader.requiredText(ruleFields, "scope_name"),
+
+			ScopeKeyDelimiterMapping: blockReader.textMap(ruleFields, "scope_key_delimiter_mapping"),
 		}
 		if tokenText := blockReader.optionalVariant(ruleFields, "key_token", keyTokenVariants); tokenText != nil {
 			keyToken := KeyToken(*tokenText)
@@ -498,6 +502,14 @@ func (blockReader *fieldReader) textLists(holderFields map[string]any, fieldName
 		namedLists[listKey] = listTexts
 	}
 	return namedLists
+}
+
+func (blockReader *fieldReader) textMap(holderFields map[string]any, fieldName string) map[string]string {
+	namedTexts := map[string]string{}
+	for textKey, textValue := range blockReader.objectFields(holderFields, fieldName) {
+		namedTexts[textKey] = blockReader.textOf(textValue, fieldName)
+	}
+	return namedTexts
 }
 
 func (blockReader *fieldReader) pathEntries(holderFields map[string]any, fieldName string) []PathEntry {

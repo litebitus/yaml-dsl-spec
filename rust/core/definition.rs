@@ -124,6 +124,8 @@ pub struct DeclarationRule {
     pub name_source: NameSource,
     pub key_token: Option<KeyToken>,
     pub name_spelling: NameSpelling,
+    #[serde(default)]
+    pub scope_key_delimiter_mapping: BTreeMap<String, String>,
     pub meta_argument_name: Option<String>,
     #[serde(default)]
     pub declares_every_name: bool,

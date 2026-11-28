@@ -4,6 +4,10 @@ Each version is the format a file names in its `version`, and the schema file of
 
 ## `yaml-dsl.yml`
 
+### 1.5 — unreleased
+
+- A declaration rule's `scope_key_delimiter_mapping` maps each delimiter of a parent key to what a reference writes in its place.
+
 ### 1.4 — v0.4.0, 2026-11-25
 
 - `templates` declares template languages, each the templates of one DSL's documents.

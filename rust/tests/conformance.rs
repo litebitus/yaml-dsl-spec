@@ -325,6 +325,7 @@ fn declaration_reference(value: &ResolvedValue) -> ResolvedValue {
     let reference = Reference {
         scope: "mock".to_owned(),
         scope_key: None,
+        delimiter_mapped_scope_key: None,
         name: "mock".to_owned(),
         path: String::new(),
         text: value.scalar_text().unwrap_or_default(),

@@ -20,11 +20,11 @@ function errors(schema, instance) {
 }
 
 test('a major stands for its newest minor', () => {
-  assert.deepStrictEqual(spec.YAML_DSL_VERSIONS, ['1', '1.0', '1.1', '1.2', '1.3', '1.4']);
+  assert.deepStrictEqual(spec.YAML_DSL_VERSIONS, ['1', '1.0', '1.1', '1.2', '1.3', '1.4', '1.5']);
   assert.deepStrictEqual(spec.FUNCTION_TABLE_VERSIONS, ['1', '1.0', '1.1']);
-  assert.strictEqual(spec.yamlDslSchema('1'), spec.yamlDslSchema('1.4'));
-  assert.notStrictEqual(spec.yamlDslSchema('1.3'), spec.yamlDslSchema('1.4'));
-  for (const minor of ['1.0', '1.1', '1.2', '1.3', '1.4']) {
+  assert.strictEqual(spec.yamlDslSchema('1'), spec.yamlDslSchema('1.5'));
+  assert.notStrictEqual(spec.yamlDslSchema('1.4'), spec.yamlDslSchema('1.5'));
+  for (const minor of ['1.0', '1.1', '1.2', '1.3', '1.4', '1.5']) {
     assert.strictEqual(spec.yamlDslSchema(minor).title, `yaml-dsl.yml v${minor}`);
   }
   assert.strictEqual(spec.yamlDslSchema('2'), null);
@@ -65,6 +65,30 @@ test('a config the schema accepts reads into its definitions', () => {
   assert.strictEqual(definition.id, 'mock-dsl');
   assert.strictEqual(definition.layers.common_layer_discovery, 'ancestor');
   assert.strictEqual(definition.declarations[1].name_spelling, 'dashes_as_underscores');
+});
+
+test('a scope key delimiter mapping maps single characters to text', () => {
+  const config = fixture('mock-dsl.json');
+  const withMapping = (delimiterMapping) => {
+    const declarations = [...config.dsls[0].declarations];
+    declarations[1] = { ...declarations[1], scope_key_delimiter_mapping: delimiterMapping };
+    return { ...config, version: '1.5', dsls: [{ ...config.dsls[0], declarations }] };
+  };
+  const schema = spec.yamlDslSchema('1.5');
+  assert.deepStrictEqual(errors(schema, withMapping({ '/': '_', '-': '_' })), []);
+  assert.deepStrictEqual(errors(schema, withMapping({})), []);
+  assert.notDeepStrictEqual(errors(schema, withMapping({ '//': '_' })), []);
+  assert.notDeepStrictEqual(errors(schema, withMapping({ '/': 1 })), []);
+  assert.notDeepStrictEqual(errors(schema, withMapping(['/'])), []);
+});
+
+test('a scope key delimiter mapping reads into its rule, and reads as empty when absent', () => {
+  const config = fixture('mock-dsl.json');
+  const declarations = [...config.dsls[0].declarations];
+  declarations[1] = { ...declarations[1], scope_key_delimiter_mapping: { '/': '_' } };
+  const definition = spec.dslDefinition.dslDefinitionFromJson({ ...config.dsls[0], declarations });
+  assert.deepStrictEqual(definition.declarations[1].scope_key_delimiter_mapping, { '/': '_' });
+  assert.deepStrictEqual(definition.declarations[0].scope_key_delimiter_mapping, {});
 });
 
 test('the schema reports a misspelt field the definition would ignore', () => {

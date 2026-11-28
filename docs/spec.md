@@ -221,6 +221,7 @@ A declaration rule says where names are declared: each node its `path` selects i
 | `declares_every_name` | the key declares every name of the scope, for a scope whose names are defined in a document a reader does not read, such as one whose path holds a placeholder; each name resolves to the key that names the document |
 | `key_token` | the part of the key that is the name: `all_words`, `first_word` or `last_word`; `null` for a name not read from the key |
 | `name_spelling` | `as_written` or `dashes_as_underscores` |
+| `scope_key_delimiter_mapping` | for a `named_by_parent_key` scope, each delimiter of the parent key mapped to what a reference writes in its place, such as `{"/": "_"}`; `{}` for the key as written |
 | `scope_name` | the scope declared under `scopes` |
 
 ### Reference rules
@@ -250,6 +251,7 @@ A key is a scalar: a reference stands in a key as it does in a value, at the pos
 - When several rules read the same text, each is tried in order, and the first that resolves is the reading.
 - A declared name that holds a local placeholder is also known by the local's value, spelled by its declaration rule: a name `${local.thing}` whose local is `mock-thing` is also known as `mock_thing` under a rule whose `name_spelling` is `dashes_as_underscores`.
 - A local placeholder in a reference's name resolves to the local's value: a referenced name `${local.prefix}_orders` whose local is `mock` is `mock_orders`.
+- A reference's scope group names the parent key it equals once the key's delimiters are mapped by its declaration rule's `scope_key_delimiter_mapping`: under `{"/": "_"}`, `mock_queue` names the parent key `mock/queue`. Two parent keys of a scope that map to the same text are an error at each.
 - An overlay's own declaration wins over the common layer's, as it does in the merge, and an overlay sees no other overlay's declarations.
 - A reference in the common layer resolves in the fold of each overlay whose merge keeps it, and is an error unless it resolves in every one of them. An overlay that replaces or deletes the value or key holding it is not asked. When no overlay keeps it, it resolves in the common layer alone.
 - It names the declaration it reaches in each of those folds, in `layers.overlay_folders` order.
@@ -835,6 +837,7 @@ dsls:
         name_source: key
         key_token: first_word
         name_spelling: as_written
+        scope_key_delimiter_mapping: {}
         meta_argument_name: null
         declares_every_name: false
         scope_name: local
@@ -844,6 +847,7 @@ dsls:
         name_source: key
         key_token: last_word
         name_spelling: dashes_as_underscores
+        scope_key_delimiter_mapping: {}
         meta_argument_name: null
         declares_every_name: false
         scope_name: ENTRY
@@ -988,6 +992,7 @@ dsls:
         name_source: meta_argument
         key_token: null
         name_spelling: as_written
+        scope_key_delimiter_mapping: {}
         meta_argument_name: id
         declares_every_name: false
         scope_name: step
@@ -997,6 +1002,7 @@ dsls:
         name_source: key
         key_token: first_word
         name_spelling: as_written
+        scope_key_delimiter_mapping: {}
         meta_argument_name: null
         declares_every_name: false
         scope_name: local
@@ -1006,6 +1012,7 @@ dsls:
         name_source: key
         key_token: all_words
         name_spelling: as_written
+        scope_key_delimiter_mapping: {}
         meta_argument_name: null
         declares_every_name: true
         scope_name: protocol
@@ -1015,6 +1022,7 @@ dsls:
         name_source: value
         key_token: null
         name_spelling: as_written
+        scope_key_delimiter_mapping: {}
         meta_argument_name: null
         declares_every_name: false
         scope_name: setup

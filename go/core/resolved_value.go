@@ -49,6 +49,8 @@ type Reference struct {
 	Path     string
 	Text     string
 	Target   ReferenceTarget
+
+	DelimiterMappedScopeKey *string
 }
 
 // TargetKind is what a reference resolves to.
@@ -111,6 +113,8 @@ type DeclaredName struct {
 	Path        []PathStep
 	KeyPosition Position
 	Value       ResolvedValue
+
+	DelimiterMappedScopeKey *string
 }
 
 // ResolvedValueFromNode is the value a node reads to, each value with its position: nothing resolved.

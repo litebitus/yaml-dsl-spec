@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=mock-resources.schema.json
+mock/key:
+  orders:
+    rotation: true
+mock/queue:
+  orders:
+    key: ref mock_key.orders.arn
+    retention_seconds: 345600

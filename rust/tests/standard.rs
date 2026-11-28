@@ -22,11 +22,14 @@ fn errors(schema: &str, instance: &Value) -> Vec<String> {
 
 #[test]
 fn a_major_stands_for_its_newest_minor() {
-    assert_eq!(YAML_DSL_VERSIONS, ["1", "1.0", "1.1", "1.2", "1.3", "1.4"]);
+    assert_eq!(
+        YAML_DSL_VERSIONS,
+        ["1", "1.0", "1.1", "1.2", "1.3", "1.4", "1.5"]
+    );
     assert_eq!(FUNCTION_TABLE_VERSIONS, ["1", "1.0", "1.1"]);
-    assert_eq!(yaml_dsl_schema("1"), yaml_dsl_schema("1.4"));
-    assert_ne!(yaml_dsl_schema("1.3"), yaml_dsl_schema("1.4"));
-    for minor in ["1.0", "1.1", "1.2", "1.3", "1.4"] {
+    assert_eq!(yaml_dsl_schema("1"), yaml_dsl_schema("1.5"));
+    assert_ne!(yaml_dsl_schema("1.4"), yaml_dsl_schema("1.5"));
+    for minor in ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5"] {
         let title = format!("\"title\": \"yaml-dsl.yml v{minor}\"");
         assert!(yaml_dsl_schema(minor).unwrap().contains(&title));
     }
@@ -43,13 +46,45 @@ fn a_minor_schema_takes_a_file_stating_its_minor_or_its_major() {
         config["version"] = Value::from(version);
         assert_eq!(errors(schema, &config), Vec::<String>::new());
     }
-    config["version"] = Value::from("1.4");
+    config["version"] = Value::from("1.5");
     assert!(!errors(schema, &config).is_empty());
-    let newest = yaml_dsl_schema("1.4").unwrap();
-    for version in ["1", "1.4"] {
+    let newest = yaml_dsl_schema("1.5").unwrap();
+    for version in ["1", "1.5"] {
         config["version"] = Value::from(version);
         assert_eq!(errors(newest, &config), Vec::<String>::new());
     }
+}
+
+#[test]
+fn a_scope_key_delimiter_mapping_maps_single_characters_to_text() {
+    let schema = yaml_dsl_schema("1.5").unwrap();
+    let with_mapping = |delimiter_mapping: Value| {
+        let mut config = json(MOCK_DSL_CONFIG);
+        config["version"] = Value::from("1.5");
+        config["dsls"][0]["declarations"][1]["scope_key_delimiter_mapping"] = delimiter_mapping;
+        errors(schema, &config)
+    };
+    let slash_and_dash = serde_json::json!({ "/": "_", "-": "_" });
+    assert_eq!(with_mapping(slash_and_dash), Vec::<String>::new());
+    assert_eq!(with_mapping(serde_json::json!({})), Vec::<String>::new());
+    assert!(!with_mapping(serde_json::json!({ "//": "_" })).is_empty());
+    assert!(!with_mapping(serde_json::json!({ "/": 1 })).is_empty());
+    assert!(!with_mapping(serde_json::json!(["/"])).is_empty());
+}
+
+#[test]
+fn a_scope_key_delimiter_mapping_reads_into_its_rule_and_reads_as_empty_when_absent() {
+    let mut config = json(MOCK_DSL_CONFIG);
+    config["dsls"][0]["declarations"][1]["scope_key_delimiter_mapping"] =
+        serde_json::json!({ "/": "_" });
+    let definition = DslDefinition::from_json(&config["dsls"][0]).unwrap();
+    let mapped = &definition.declarations[1].scope_key_delimiter_mapping;
+    assert_eq!(mapped.get("/").map(String::as_str), Some("_"));
+    assert!(
+        definition.declarations[0]
+            .scope_key_delimiter_mapping
+            .is_empty()
+    );
 }
 
 #[test]

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://github.com/litebitus/yaml-dsl-spec/releases/latest/download/yaml-dsl-v1.schema.json
+version: "1"
+dsls:
+  - id: mock-resources
+    file_includes: ["{config_root}/**/resources.yml"]
+    file_excludes: []
+    schema_search_paths: ["{config_root}/mock-resources.schema.json"]
+    key_sort_orders: []
+    scopes:
+      ENTRY:
+        regions: ["$"]
+        later_items_of_declaring_list: false
+        named_by_parent_key: true
+        builtin_names: []
+    declarations:
+      - path: "$.*.*"
+        skip_keys: []
+        exclude_candidates: []
+        name_source: key
+        key_token: all_words
+        name_spelling: as_written
+        scope_key_delimiter_mapping: { "/": "_" }
+        meta_argument_name: null
+        declares_every_name: false
+        scope_name: ENTRY
+    references:
+      - pattern: "^ref (?<type>[a-z_]+)\\.(?<name>[a-z_]+)"
+        positions: [whole_scalar]
+        text_after_name_allowed: true
+        scope_name: ENTRY
+        scope_group: type
+        name_group: name
