@@ -451,11 +451,11 @@
           "enum": ["as_written", "dashes_as_underscores"],
           "description": "How the name is spelled for references."
         },
-        "scope_key_delimiter_mapping": {
+        "qualified_name_delimiter_mapping": {
           "type": "object",
           "propertyNames": { "minLength": 1, "maxLength": 1 },
           "additionalProperties": { "type": "string" },
-          "description": "For a scope named by its parent key, each delimiter of the parent key mapped to what a reference writes in its place. Absent or `{}`: the key as written."
+          "description": "Each delimiter of a declaration's qualified name, its parent key in a scope named by its parent key and its name, mapped to what a reference writes in its place; the text after the name is not part of it. Absent or `{}`: the qualified name as written."
         },
         "meta_argument_name": {
           "type": ["string", "null"],

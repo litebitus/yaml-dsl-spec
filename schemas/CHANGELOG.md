@@ -6,7 +6,7 @@ Each version is the format a file names in its `version`, and the schema file of
 
 ### 1.5 — unreleased
 
-- A declaration rule's `scope_key_delimiter_mapping` maps each delimiter of a parent key to what a reference writes in its place.
+- A declaration rule's `qualified_name_delimiter_mapping` maps each delimiter of a declaration's qualified name, its parent key and its name, to what a reference writes in its place.
 
 ### 1.4 — v0.4.0, 2026-11-25
 

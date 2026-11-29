@@ -221,7 +221,7 @@ A declaration rule says where names are declared: each node its `path` selects i
 | `declares_every_name` | the key declares every name of the scope, for a scope whose names are defined in a document a reader does not read, such as one whose path holds a placeholder; each name resolves to the key that names the document |
 | `key_token` | the part of the key that is the name: `all_words`, `first_word` or `last_word`; `null` for a name not read from the key |
 | `name_spelling` | `as_written` or `dashes_as_underscores` |
-| `scope_key_delimiter_mapping` | for a `named_by_parent_key` scope, each delimiter of the parent key mapped to what a reference writes in its place, such as `{"/": "_"}`; `{}` for the key as written |
+| `qualified_name_delimiter_mapping` | each delimiter of a declaration's qualified name mapped to what a reference writes in its place, such as `{"/": "_"}`; `{}` for the qualified name as written |
 | `scope_name` | the scope declared under `scopes` |
 
 ### Reference rules
@@ -235,6 +235,8 @@ A reference rule says how names are used. `pattern` is a regular expression with
 | `scope_name` | the scope it resolves in |
 | `scope_group` | the pattern group holding the scope of a `named_by_parent_key` scope; `null` otherwise |
 | `name_group` | the group holding the name |
+
+A reference's qualified name is what its scope group and name group hold, the parts that name the declaration it reaches: for a `named_by_parent_key` scope, the parent key and the name; otherwise the name. Text after the name, such as a field path, is not part of it. A declaration's qualified name is its parent key and its name, spelled by its rule's `name_spelling`.
 
 | Position | A reference is |
 |---|---|
@@ -251,7 +253,7 @@ A key is a scalar: a reference stands in a key as it does in a value, at the pos
 - When several rules read the same text, each is tried in order, and the first that resolves is the reading.
 - A declared name that holds a local placeholder is also known by the local's value, spelled by its declaration rule: a name `${local.thing}` whose local is `mock-thing` is also known as `mock_thing` under a rule whose `name_spelling` is `dashes_as_underscores`.
 - A local placeholder in a reference's name resolves to the local's value: a referenced name `${local.prefix}_orders` whose local is `mock` is `mock_orders`.
-- A reference's scope group names the parent key it equals once the key's delimiters are mapped by its declaration rule's `scope_key_delimiter_mapping`: under `{"/": "_"}`, `mock_queue` names the parent key `mock/queue`. Two parent keys of a scope that map to the same text are an error at each.
+- A reference writes a declaration's qualified name with each delimiter replaced as the declaration rule's `qualified_name_delimiter_mapping` says. Under `{"/": "_"}`, the declaration `mock/main` under the parent key `mock/queue` is referenced with `mock_queue` as its scope and `mock_main` as its name. Two parent keys of a scope, or two names in one scope, that the mapping writes the same way are an error at each.
 - An overlay's own declaration wins over the common layer's, as it does in the merge, and an overlay sees no other overlay's declarations.
 - A reference in the common layer resolves in the fold of each overlay whose merge keeps it, and is an error unless it resolves in every one of them. An overlay that replaces or deletes the value or key holding it is not asked. When no overlay keeps it, it resolves in the common layer alone.
 - It names the declaration it reaches in each of those folds, in `layers.overlay_folders` order.
@@ -837,7 +839,7 @@ dsls:
         name_source: key
         key_token: first_word
         name_spelling: as_written
-        scope_key_delimiter_mapping: {}
+        qualified_name_delimiter_mapping: {}
         meta_argument_name: null
         declares_every_name: false
         scope_name: local
@@ -847,7 +849,7 @@ dsls:
         name_source: key
         key_token: last_word
         name_spelling: dashes_as_underscores
-        scope_key_delimiter_mapping: {}
+        qualified_name_delimiter_mapping: {}
         meta_argument_name: null
         declares_every_name: false
         scope_name: ENTRY
@@ -992,7 +994,7 @@ dsls:
         name_source: meta_argument
         key_token: null
         name_spelling: as_written
-        scope_key_delimiter_mapping: {}
+        qualified_name_delimiter_mapping: {}
         meta_argument_name: id
         declares_every_name: false
         scope_name: step
@@ -1002,7 +1004,7 @@ dsls:
         name_source: key
         key_token: first_word
         name_spelling: as_written
-        scope_key_delimiter_mapping: {}
+        qualified_name_delimiter_mapping: {}
         meta_argument_name: null
         declares_every_name: false
         scope_name: local
@@ -1012,7 +1014,7 @@ dsls:
         name_source: key
         key_token: all_words
         name_spelling: as_written
-        scope_key_delimiter_mapping: {}
+        qualified_name_delimiter_mapping: {}
         meta_argument_name: null
         declares_every_name: true
         scope_name: protocol
@@ -1022,7 +1024,7 @@ dsls:
         name_source: value
         key_token: null
         name_spelling: as_written
-        scope_key_delimiter_mapping: {}
+        qualified_name_delimiter_mapping: {}
         meta_argument_name: null
         declares_every_name: false
         scope_name: setup

@@ -67,11 +67,11 @@ test('a config the schema accepts reads into its definitions', () => {
   assert.strictEqual(definition.declarations[1].name_spelling, 'dashes_as_underscores');
 });
 
-test('a scope key delimiter mapping maps single characters to text', () => {
+test('a qualified name delimiter mapping maps single characters to text', () => {
   const config = fixture('mock-dsl.json');
   const withMapping = (delimiterMapping) => {
     const declarations = [...config.dsls[0].declarations];
-    declarations[1] = { ...declarations[1], scope_key_delimiter_mapping: delimiterMapping };
+    declarations[1] = { ...declarations[1], qualified_name_delimiter_mapping: delimiterMapping };
     return { ...config, version: '1.5', dsls: [{ ...config.dsls[0], declarations }] };
   };
   const schema = spec.yamlDslSchema('1.5');
@@ -82,13 +82,13 @@ test('a scope key delimiter mapping maps single characters to text', () => {
   assert.notDeepStrictEqual(errors(schema, withMapping(['/'])), []);
 });
 
-test('a scope key delimiter mapping reads into its rule, and reads as empty when absent', () => {
+test('a qualified name delimiter mapping reads into its rule, and reads as empty when absent', () => {
   const config = fixture('mock-dsl.json');
   const declarations = [...config.dsls[0].declarations];
-  declarations[1] = { ...declarations[1], scope_key_delimiter_mapping: { '/': '_' } };
+  declarations[1] = { ...declarations[1], qualified_name_delimiter_mapping: { '/': '_' } };
   const definition = spec.dslDefinition.dslDefinitionFromJson({ ...config.dsls[0], declarations });
-  assert.deepStrictEqual(definition.declarations[1].scope_key_delimiter_mapping, { '/': '_' });
-  assert.deepStrictEqual(definition.declarations[0].scope_key_delimiter_mapping, {});
+  assert.deepStrictEqual(definition.declarations[1].qualified_name_delimiter_mapping, { '/': '_' });
+  assert.deepStrictEqual(definition.declarations[0].qualified_name_delimiter_mapping, {});
 });
 
 test('the schema reports a misspelt field the definition would ignore', () => {

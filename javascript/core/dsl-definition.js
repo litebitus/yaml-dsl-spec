@@ -108,7 +108,7 @@ const DSL_FIELDS = {
     name_source: required(oneOf(['key', 'value', 'meta_argument'])),
     key_token: optional(oneOf(['all_words', 'first_word', 'last_word'])),
     name_spelling: required(oneOf(['as_written', 'dashes_as_underscores'])),
-    scope_key_delimiter_mapping: withDefault(mapOf(text), emptyMap),
+    qualified_name_delimiter_mapping: withDefault(mapOf(text), emptyMap),
     meta_argument_name: optional(text),
     declares_every_name: withDefault(flag, () => false),
     scope_name: required(text),

@@ -56,12 +56,13 @@ fn a_minor_schema_takes_a_file_stating_its_minor_or_its_major() {
 }
 
 #[test]
-fn a_scope_key_delimiter_mapping_maps_single_characters_to_text() {
+fn a_qualified_name_delimiter_mapping_maps_single_characters_to_text() {
     let schema = yaml_dsl_schema("1.5").unwrap();
     let with_mapping = |delimiter_mapping: Value| {
         let mut config = json(MOCK_DSL_CONFIG);
         config["version"] = Value::from("1.5");
-        config["dsls"][0]["declarations"][1]["scope_key_delimiter_mapping"] = delimiter_mapping;
+        config["dsls"][0]["declarations"][1]["qualified_name_delimiter_mapping"] =
+            delimiter_mapping;
         errors(schema, &config)
     };
     let slash_and_dash = serde_json::json!({ "/": "_", "-": "_" });
@@ -73,16 +74,16 @@ fn a_scope_key_delimiter_mapping_maps_single_characters_to_text() {
 }
 
 #[test]
-fn a_scope_key_delimiter_mapping_reads_into_its_rule_and_reads_as_empty_when_absent() {
+fn a_qualified_name_delimiter_mapping_reads_into_its_rule_and_reads_as_empty_when_absent() {
     let mut config = json(MOCK_DSL_CONFIG);
-    config["dsls"][0]["declarations"][1]["scope_key_delimiter_mapping"] =
+    config["dsls"][0]["declarations"][1]["qualified_name_delimiter_mapping"] =
         serde_json::json!({ "/": "_" });
     let definition = DslDefinition::from_json(&config["dsls"][0]).unwrap();
-    let mapped = &definition.declarations[1].scope_key_delimiter_mapping;
+    let mapped = &definition.declarations[1].qualified_name_delimiter_mapping;
     assert_eq!(mapped.get("/").map(String::as_str), Some("_"));
     assert!(
         definition.declarations[0]
-            .scope_key_delimiter_mapping
+            .qualified_name_delimiter_mapping
             .is_empty()
     );
 }

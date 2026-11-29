@@ -97,7 +97,7 @@ type DeclarationRule struct {
 	DeclaresEveryName bool
 	ScopeName         string
 
-	ScopeKeyDelimiterMapping map[string]string
+	QualifiedNameDelimiterMapping map[string]string
 }
 
 // NameSource is where a declaration rule reads a name.
@@ -304,7 +304,7 @@ func (blockReader *fieldReader) declarationsOf(blockFields map[string]any) []Dec
 			DeclaresEveryName: blockReader.optionalFlag(ruleFields, "declares_every_name"),
 			ScopeName:         blockReader.requiredText(ruleFields, "scope_name"),
 
-			ScopeKeyDelimiterMapping: blockReader.textMap(ruleFields, "scope_key_delimiter_mapping"),
+			QualifiedNameDelimiterMapping: blockReader.textMap(ruleFields, "qualified_name_delimiter_mapping"),
 		}
 		if tokenText := blockReader.optionalVariant(ruleFields, "key_token", keyTokenVariants); tokenText != nil {
 			keyToken := KeyToken(*tokenText)

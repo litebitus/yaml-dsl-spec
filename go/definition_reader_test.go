@@ -64,28 +64,28 @@ func TestABlockReadsWithItsDefaults(testingContext *testing.T) {
 		declarationRule.KeyToken != nil || declarationRule.DeclaresEveryName {
 		testingContext.Errorf("declaration %+v", declarationRule)
 	}
-	if declarationRule.ScopeKeyDelimiterMapping == nil || len(declarationRule.ScopeKeyDelimiterMapping) != 0 {
-		testingContext.Errorf("scope key delimiter mapping %v", declarationRule.ScopeKeyDelimiterMapping)
+	if declarationRule.QualifiedNameDelimiterMapping == nil || len(declarationRule.QualifiedNameDelimiterMapping) != 0 {
+		testingContext.Errorf("qualified name delimiter mapping %v", declarationRule.QualifiedNameDelimiterMapping)
 	}
 }
 
-func TestAScopeKeyDelimiterMappingReadsIntoItsRule(testingContext *testing.T) {
+func TestAQualifiedNameDelimiterMappingReadsIntoItsRule(testingContext *testing.T) {
 	dslDefinition, definitionError := DSLDefinitionFromJSON(map[string]any{
 		"id":            "mock-queues",
 		"file_includes": []any{"**/*.mock.yml"},
 		"declarations": []any{map[string]any{
-			"path":                        "$.*.*",
-			"name_source":                 "key",
-			"name_spelling":               "as_written",
-			"scope_key_delimiter_mapping": map[string]any{"/": "_"},
-			"scope_name":                  "queue",
+			"path":                             "$.*.*",
+			"name_source":                      "key",
+			"name_spelling":                    "as_written",
+			"qualified_name_delimiter_mapping": map[string]any{"/": "_"},
+			"scope_name":                       "queue",
 		}},
 	})
 	if definitionError != nil {
 		testingContext.Fatal(definitionError)
 	}
-	if delimiterMapping := dslDefinition.Declarations[0].ScopeKeyDelimiterMapping; delimiterMapping["/"] != "_" {
-		testingContext.Errorf("scope key delimiter mapping %v", delimiterMapping)
+	if delimiterMapping := dslDefinition.Declarations[0].QualifiedNameDelimiterMapping; delimiterMapping["/"] != "_" {
+		testingContext.Errorf("qualified name delimiter mapping %v", delimiterMapping)
 	}
 }
 

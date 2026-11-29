@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Schemas
-  - `yaml-dsl.yml` 1.5: a declaration rule's `scope_key_delimiter_mapping`, so a reference names a parent key with its delimiters mapped, such as `mock_queue` for `mock/queue`.
+  - `yaml-dsl.yml` 1.5: a declaration rule's `qualified_name_delimiter_mapping`, so a reference names a parent key and a name with their delimiters mapped, such as `mock_queue` for `mock/queue`.
 - Packages
   - A resolved reference and a declared name carry `delimiter_mapped_scope_key`, the parent key with its delimiters mapped.
 
