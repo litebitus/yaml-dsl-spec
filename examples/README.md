@@ -6,5 +6,5 @@ Each folder is one DSL: its definition in `yaml-dsl.yml`, its document schema, a
 |---|---|
 | [`layers/`](layers) | a common layer and its overlays, references, locals and placeholders |
 | [`macros/`](macros) | a function table, function calls, and `loop` and `merge` macros |
-| [`scope-keys/`](scope-keys) | a parent key holding a slash, named in references through a delimiter mapping |
+| [`qualified-names/`](qualified-names) | a parent key and a name holding a slash, named in references through a delimiter mapping |
 | [`tags/`](tags) | YAML tags that stand for keys, and references written with them |
