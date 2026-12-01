@@ -4,7 +4,7 @@ Each version is the format a file names in its `version`, and the schema file of
 
 ## `yaml-dsl.yml`
 
-### 1.5 — unreleased
+### 1.5 — v0.5.1, 2026-12-01
 
 - A declaration rule's `qualified_name_delimiter_mapping` maps each delimiter of a declaration's qualified name, its parent key and its name, to what a reference writes in its place.
 

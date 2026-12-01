@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.5.1 — 2026-12-01
+
 - Schemas
   - `yaml-dsl.yml` 1.5: a declaration rule's `qualified_name_delimiter_mapping`, so a reference names a parent key and a name with their delimiters mapped, such as `mock_queue` for `mock/queue`.
 - Packages
